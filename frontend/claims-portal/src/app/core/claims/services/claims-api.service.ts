@@ -71,6 +71,12 @@ export class ClaimsApiService {
     );
   }
 
+  getIncidentById(id: string): Observable<IncidentResult> {
+    return this.http.get<IncidentResult>(
+      `${environment.apiBaseUrl}/incidents/${id}`
+    );
+  }
+
   getClaimById(id: string): Observable<ClaimDetails> {
     return this.http.get<ClaimDetails>(
       `${environment.apiBaseUrl}/claims/${id}`
