@@ -137,16 +137,16 @@ dotnet restore
 dotnet build
 ```
 
+Apply pending EF Core migrations to the configured development database:
+
+```bash
+dotnet ef database update --project src/Claims.Infrastructure --startup-project src/Claims.Api
+```
+
 Run the API:
 
 ```bash
 dotnet run --project src/Claims.Api
-```
-
-Apply pending EF Core migrations to the configured development database before running the application (including the new unified incident schema):
-
-```bash
-dotnet ef database update --project src/Claims.Infrastructure --startup-project src/Claims.Api
 ```
 
 The configured development API address is:
