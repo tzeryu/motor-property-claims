@@ -91,10 +91,29 @@ public sealed class FirstNoticeOfLossTests
                 var claimId = claim.GetProperty("id").GetGuid();
                 var claimResponse = await client.GetAsync($"/api/v1/claims/{claimId}");
                 Assert.Equal(HttpStatusCode.OK, claimResponse.StatusCode);
+
+                using var claimDocument = JsonDocument.Parse(
+                    await claimResponse.Content.ReadAsStringAsync());
+                Assert.Equal(
+                    incidentId,
+                    claimDocument.RootElement.GetProperty("incidentId").GetGuid());
             }
 
             var retrieveIncident = await client.GetAsync($"/api/v1/incidents/{incidentId}");
             Assert.Equal(HttpStatusCode.OK, retrieveIncident.StatusCode);
+
+            // Claims staff can retrieve the shared incident and see the linked
+            // Motor/Property claim references from their review workflow.
+            using var officerClient = factory.CreateAuthenticatedClient("ClaimsOfficer");
+            var officerIncidentResponse = await officerClient.GetAsync(
+                $"/api/v1/incidents/{incidentId}");
+            Assert.Equal(HttpStatusCode.OK, officerIncidentResponse.StatusCode);
+
+            using var officerIncidentDocument = JsonDocument.Parse(
+                await officerIncidentResponse.Content.ReadAsStringAsync());
+            Assert.Equal(
+                2,
+                officerIncidentDocument.RootElement.GetProperty("claims").GetArrayLength());
         }
         finally
         {
