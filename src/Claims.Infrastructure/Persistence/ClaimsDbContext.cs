@@ -1,4 +1,3 @@
-﻿
 using Claims.Domain.Entities;
 using Claims.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
@@ -7,28 +6,18 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Claims.Infrastructure.Persistence;
 
-public class ClaimsDbContext
-    : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>
+public class ClaimsDbContext : IdentityDbContext<ApplicationUser, IdentityRole<Guid>, Guid>
 {
-    public ClaimsDbContext(
-        DbContextOptions<ClaimsDbContext> options)
-        : base(options)
-    {
-    }
+    public ClaimsDbContext(DbContextOptions<ClaimsDbContext> options) : base(options) { }
 
     public DbSet<Claim> Claims { get; set; } = null!;
-
-    public DbSet<MotorClaimDetails> MotorClaimDetails { get; set; }
-        = null!;
-
-    public DbSet<PropertyClaimDetails> PropertyClaimDetails { get; set; }
-        = null!;
+    public DbSet<Incident> Incidents { get; set; } = null!;
+    public DbSet<MotorClaimDetails> MotorClaimDetails { get; set; } = null!;
+    public DbSet<PropertyClaimDetails> PropertyClaimDetails { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-
-        modelBuilder.ApplyConfigurationsFromAssembly(
-            typeof(ClaimsDbContext).Assembly);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ClaimsDbContext).Assembly);
     }
 }
