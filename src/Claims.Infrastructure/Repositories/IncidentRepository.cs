@@ -25,6 +25,10 @@ public sealed class IncidentRepository(ClaimsDbContext db) : IIncidentRepository
         db.Incidents.Include(i => i.Claims)
             .SingleOrDefaultAsync(i => i.Id == incidentId && i.ReportedByUserId == reporterUserId, cancellationToken);
 
+    public Task<Incident?> GetByIdAsync(Guid incidentId, CancellationToken cancellationToken) =>
+        db.Incidents.Include(i => i.Claims)
+            .SingleOrDefaultAsync(i => i.Id == incidentId, cancellationToken);
+
     public Task<Claim?> GetClaimForLinkingAsync(Guid claimId, Guid reporterUserId, CancellationToken cancellationToken) =>
         db.Claims.SingleOrDefaultAsync(c => c.Id == claimId && c.SubmittedByUserId == reporterUserId, cancellationToken);
 
