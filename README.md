@@ -25,6 +25,8 @@ A web-based claims management system for handling motor and property insurance c
 - View individual claim details.<img width="1258" height="907" alt="Screenshot 2026-11-24 015152" src="https://github.com/user-attachments/assets/5f5e6159-19ac-4b19-a0d6-55118b7cf1b1" />
 
 - Respond to requests for additional information.
+- Submit one First Notice of Loss (FNOL) for an event affecting motor and property assets, with separate policy-specific claims created from the same incident details.
+- View an incident and its linked claims through the incident API (claimant UI integration is a follow-on task).
 
 ### Claims Officer
 - View and filter the claims worklist.<img width="1910" height="898" alt="Screenshot 2026-11-24 015209" src="https://github.com/user-attachments/assets/89352210-2a1a-4de8-80d2-439b513b4e7f" />
@@ -64,7 +66,8 @@ A real-world incident can affect more than one insured asset or insurance produc
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| POST | `/api/v1/incidents` | Register an incident |
+| POST | `/api/v1/incidents/first-notice` | Submit one incident and create one or two separate policy claims |
+| POST | `/api/v1/incidents` | Register an incident without claims |
 | GET | `/api/v1/incidents/{id}` | Retrieve an incident and its linked claims |
 | POST | `/api/v1/incidents/{id}/claims/{claimId}` | Link an existing claim to an incident |
 
@@ -132,6 +135,12 @@ Run the API:
 
 ```bash
 dotnet run --project src/Claims.Api
+```
+
+Apply pending EF Core migrations to the configured development database before running the application (including the new unified incident schema):
+
+```bash
+dotnet ef database update --project src/Claims.Infrastructure --startup-project src/Claims.Api
 ```
 
 The configured development API address is:
