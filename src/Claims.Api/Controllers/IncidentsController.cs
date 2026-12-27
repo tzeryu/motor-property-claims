@@ -29,6 +29,25 @@ public sealed class IncidentsController(IncidentHandler handler) : ControllerBas
         }
     }
 
+    [HttpPost("first-notice")]
+    [ProducesResponseType(typeof(IncidentResult), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<IncidentResult>> RegisterFirstNotice(
+        [FromBody] RegisterIncidentWithClaimsRequest request,
+        CancellationToken cancellationToken)
+    {
+        if (!TryGetCurrentUserId(out var userId)) return Unauthorized();
+        try
+        {
+            var result = await handler.RegisterWithClaimsAsync(request, userId, cancellationToken);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new ProblemDetails { Title = "Invalid first notice of loss.", Detail = ex.Message });
+        }
+    }
+
     [HttpGet("{id:guid}")]
     [ProducesResponseType(typeof(IncidentResult), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
