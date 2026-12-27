@@ -158,6 +158,30 @@
     }
   </section>
 
+  @if (relatedIncident(); as incident) {
+  <section class="card related-incident-card">
+    <h2>Other Claims from This Incident</h2>
+    <p>
+      Incident {{ incident.incidentNumber }}:
+      {{ incident.description }}
+    </p>
+
+    <div class="related-claims-list">
+      @for (relatedClaim of incident.claims; track relatedClaim.id) {
+        @if (relatedClaim.id !== claimData.id) {
+          <a [routerLink]="['/claimant/claims', relatedClaim.id]" class="related-claim-link">
+            <strong>{{ relatedClaim.claimType | titlecase }} · {{ relatedClaim.claimNumber }}</strong>
+            <span>Policy {{ relatedClaim.policyNumber }} · {{ relatedClaim.status }}</span>
+          </a>
+        }
+      }
+      @if (incident.claims.length <= 1) {
+        <p>This incident currently contains only this claim.</p>
+      }
+    </div>
+  </section>
+  }
+
   @if (claimData.additionalInformationRequest ||
   claimData.additionalInformationResponse) {
   <section class="card">
