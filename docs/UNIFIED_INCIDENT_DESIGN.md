@@ -19,6 +19,7 @@ The preferred customer journey is a single First Notice of Loss (FNOL) submissio
 - Incident and claims are saved together in one EF Core SaveChanges operation.
 - Each claim retains its own claim number, policy snapshot, product-specific details and lifecycle.
 - A claimant can retrieve the incident and its related claim references.
+- The Angular claimant portal exposes a dedicated First Notice of Loss page at /claimant/incidents/new, while the existing single-claim submission page remains available.
 
 The API also supports registering an incident separately and linking claims that were already submitted. Link operations require the same authenticated claimant, matching incident date and location, and a claim that is not already linked to a different incident.
 
@@ -33,7 +34,7 @@ The API also supports registering an incident separately and linking claims that
 
 The MVP uses the authenticated ASP.NET Identity user as the claimant identity. It does not yet have a canonical Customer aggregate or CustomerId independent of login identity. Policy details are still snapshots on claims; a central Policy registry and external policy-verification adapter are not implemented.
 
-Shared document upload/storage and staff collaboration views are also not yet implemented. The current endpoint shares the incident data, not uploaded binaries. A future document service should store each file once and link it to an incident and relevant claims through controlled metadata relationships.
+Shared document upload/storage and staff collaboration views are also not yet implemented. The incident first notice is available in the Angular claimant portal, but there is not yet a staff-side incident workspace or consolidated incident dashboard. The current endpoint shares the incident data, not uploaded binaries. A future document service should store each file once and link it to an incident and relevant claims through controlled metadata relationships.
 
 ## Follow-on milestones
 
