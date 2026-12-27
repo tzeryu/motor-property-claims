@@ -56,9 +56,11 @@ A web-based claims management system for handling motor and property insurance c
 
 A real-world incident can affect more than one insured asset or insurance product. The backend now supports registering one incident and linking separate Motor and Property claims to that incident.
 
-- Register a shared incident record.
-- Link multiple existing claims owned by the same claimant.
+- Submit one First Notice of Loss (FNOL) for an incident affecting Motor, Property or both.
+- Capture shared incident information once, then provide separate policy and insured-asset details for each selected product.
+- Create one Incident and separate policy-specific Claim records in one persistence operation.
 - Retrieve the incident with its linked claim references.
+- Link previously submitted claims owned by the same claimant when needed.
 - Enforce claimant ownership and prevent a claim from being linked to different incidents.
 - Keep policy checks, claim assessment, approval and settlement independent for each claim.
 
@@ -71,7 +73,7 @@ A real-world incident can affect more than one insured asset or insurance produc
 | GET | `/api/v1/incidents/{id}` | Retrieve an incident and its linked claims |
 | POST | `/api/v1/incidents/{id}/claims/{claimId}` | Link an existing claim to an incident |
 
-This is currently a backend foundation; a claimant-facing Angular workflow, canonical Customer/Policy registries, shared document storage and staff collaboration screens are follow-on work. See [Unified Incident Design](docs/UNIFIED_INCIDENT_DESIGN.md).
+The claimant-facing Angular First Notice of Loss page is available from the claimant navigation. Canonical Customer/Policy registries, shared document storage and staff collaboration screens are follow-on work. See [Unified Incident Design](docs/UNIFIED_INCIDENT_DESIGN.md).
 
 ## Application Architecture
 
