@@ -540,3 +540,40 @@ textarea {
       width: 100%;
     }
 }
+
+.related-incident-card {
+  border-left: 3px solid #3478f6;
+}
+
+.related-claims-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.related-claim-link {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  strong {
+    color: #26364b;
+    font-size: 12px;
+  }
+
+  span {
+    color: #718096;
+    font-size: 11px;
+  }
+
+  &:hover {
+    border-color: #3478f6;
+    background: #f7faff;
+  }
+}
