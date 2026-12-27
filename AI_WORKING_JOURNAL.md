@@ -491,6 +491,37 @@ The application was also tested through the relevant user workflows using the di
 
 ---
 
+## 17. Unified Incident Management – Multi-Policy Customer Scenario
+
+**My request:**
+
+Extend the claims platform to address the case where one real-world event affects multiple insured assets, such as a storm damaging both a customer's home and motor vehicle. The customer should be able to relate separate product claims to one shared incident.
+
+**AI recommendation:**
+
+Introduce an Incident record as a shared event context. Do not merge Motor and Property claims into one claim because each policy has independent coverage, assessment, approval authority and settlement rules. Keep customer ownership and claim-level access controls explicit.
+
+**My decision:**
+
+Accepted the Incident foundation and implemented it within the existing layered .NET architecture. Existing claim submission and claim lifecycle behaviour were retained. A claimant can register an incident, link their own previously submitted claims and retrieve the incident with its related claim references.
+
+**Reasoning:**
+
+The existing application stores policy information as a value-object snapshot on each Claim and uses Identity users for claimant accounts. It does not yet contain a canonical Customer aggregate, reusable Policy aggregate or document storage service. The first increment therefore focuses on connecting claims to a shared incident without introducing unsupported customer matching or pretending the wider shared-document workflow already exists.
+
+**Implementation:**
+
+- Added the Incident domain entity and optional Claim.IncidentId relationship.
+- Added EF Core configuration, database migration and model snapshot updates.
+- Added incident request/result DTOs, application handler and repository.
+- Added claimant-authorised incident registration, retrieval and claim-linking endpoints.
+- Added integration tests for linking Motor and Property claims to one incident and preventing cross-claimant access.
+- Added the scope and follow-on milestones to docs/UNIFIED_INCIDENT_DESIGN.md.
+
+**Verification status: PENDING LOCAL EXECUTION**
+
+The changes were committed through the GitHub integration. The repository could be inspected and updated, but a local .NET build and integration-test run could not be performed in this session. Run `dotnet build` and `dotnet test` locally before treating the feature as verified. Check the new migration against the generated EF model as part of that verification.
+
 ## Reflection
 
 AI was used as a development assistant for architectural guidance, implementation support, debugging, code review and testing guidance.
