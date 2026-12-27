@@ -31,7 +31,8 @@ public sealed record ClaimDetailsResult(
     DateTimeOffset? SettlementDateUtc,
 PaymentStatus? PaymentStatus,
 string? PaymentReference,
-DateTimeOffset? PaymentRecordedAtUtc
+DateTimeOffset? PaymentRecordedAtUtc,
+    Guid? IncidentId
     );
 
 public sealed record PolicyDetailsResult(
