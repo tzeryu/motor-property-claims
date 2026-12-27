@@ -132,6 +132,7 @@ export interface ClaimDetails {
 
   createdAtUtc: string;
   submittedAtUtc: string | null;
+  incidentId: string | null;
 }
 
 export interface ProvideAdditionalInformationRequest {
