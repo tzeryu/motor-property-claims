@@ -32,7 +32,7 @@ public sealed class Incident
         if (claim.IncidentDate != IncidentDate) throw new InvalidOperationException("The claim incident date must match the shared incident.");
         if (!string.Equals(claim.IncidentLocation, Location, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("The claim incident location must match the shared incident.");
         if (_claims.Any(c => c.Id == claim.Id)) return;
-        _claims.Add(claim);
         claim.LinkToIncident(this);
+        _claims.Add(claim);
     }
 }
