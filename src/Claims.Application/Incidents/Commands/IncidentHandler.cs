@@ -37,7 +37,9 @@ public sealed class IncidentHandler(
             throw new ArgumentException("A valid reporting user is required.", nameof(reporterUserId));
         if (request.Claims is null || request.Claims.Count is < 1 or > 2)
             throw new ArgumentException("Submit one or two policy-specific claims for the incident.");
-        if (request.Claims.Select(c => c.ClaimType).Distinct().Count() != request.Claims.Count)
+        if (request.Claims.Any(item => item is null))
+            throw new ArgumentException("Claim entries cannot be null.");
+        if (request.Claims.Select(item => item!.ClaimType).Distinct().Count() != request.Claims.Count)
             throw new ArgumentException("Only one Motor claim and one Property claim can be submitted in this MVP.");
 
         var incident = CreateIncident(reporterUserId, request.IncidentDate, request.Location, request.Description);
@@ -47,18 +49,19 @@ public sealed class IncidentHandler(
 
         foreach (var item in request.Claims)
         {
+            var claimInput = item!;
             var claimRequest = new SubmitClaimRequest
             {
-                ClaimType = item.ClaimType,
+                ClaimType = claimInput.ClaimType,
                 ClaimantName = claimantName,
                 ClaimantEmail = claimantEmail,
                 ClaimantPhone = claimantPhone,
-                PolicyDetails = item.PolicyDetails,
+                PolicyDetails = claimInput.PolicyDetails,
                 IncidentDate = incident.IncidentDate,
                 IncidentLocation = incident.Location,
                 IncidentDescription = incident.Description,
-                MotorDetails = item.MotorDetails,
-                PropertyDetails = item.PropertyDetails
+                MotorDetails = claimInput.MotorDetails,
+                PropertyDetails = claimInput.PropertyDetails
             };
 
             var claim = claimSubmissionHandler.CreateDomainClaim(claimRequest, reporterUserId);
