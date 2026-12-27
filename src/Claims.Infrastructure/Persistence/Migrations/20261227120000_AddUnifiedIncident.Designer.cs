@@ -648,12 +648,6 @@ namespace Claims.Infrastructure.Persistence.Migrations
                             b.Navigation("PropertyDetails");
                         });
         
-                    modelBuilder.Entity("Claims.Domain.Entities.Incident", b =>
-                        {
-                            b.Navigation("Claims")
-                                .HasField("_claims")
-                                .UsePropertyAccessMode(PropertyAccessMode.Field);
-                        });
         #pragma warning restore 612, 618
                 }
     }
