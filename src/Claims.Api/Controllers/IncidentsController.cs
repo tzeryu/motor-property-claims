@@ -36,7 +36,8 @@ public sealed class IncidentsController(IncidentHandler handler) : ControllerBas
     {
         if (!TryGetCurrentUserId(out var userId)) return Unauthorized();
         var result = await handler.GetAsync(id, userId, cancellationToken);
-        return result is null ? NotFound() : Ok(result);
+        if (result is null) return NotFound();
+        return Ok(result);
     }
 
     [HttpPost("{id:guid}/claims/{claimId:guid}")]
