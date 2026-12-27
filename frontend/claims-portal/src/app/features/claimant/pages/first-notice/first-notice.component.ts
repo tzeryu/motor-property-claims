@@ -167,35 +167,36 @@ export class FirstNoticeComponent {
   }
 
   private applyProductValidators(): void {
-    this.setGroupValidators(this.form.controls.motor, this.motorSelected);
+    this.setGroupValidators(
+      this.form.controls.motor,
+      this.motorSelected,
+      ['vehicleMake', 'vehicleModel']
+    );
     this.setGroupValidators(this.form.controls.property, this.propertySelected);
     this.form.updateValueAndValidity({ emitEvent: false });
   }
 
-  private setGroupValidators(group: FormGroup, required: boolean): void {
-    Object.values(group.controls).forEach(control => {
-      control.setValidators(required ? this.validatorsFor(control) : []);
+  private setGroupValidators(
+    group: FormGroup,
+    required: boolean,
+    optionalFields: string[] = []
+  ): void {
+    Object.entries(group.controls).forEach(([key, control]) => {
+      if (!required || optionalFields.includes(key)) {
+        control.clearValidators();
+      } else if (key === 'insuredAmount') {
+        control.setValidators([Validators.required, Validators.min(0.01)]);
+      } else if (key === 'currencyCode') {
+        control.setValidators([
+          Validators.required,
+          Validators.pattern(/^[A-Za-z]{3}$/)
+        ]);
+      } else {
+        control.setValidators([Validators.required]);
+      }
+
       control.updateValueAndValidity({ emitEvent: false });
     });
-  }
-
-  private validatorsFor(control: import('@angular/forms').AbstractControl) {
-    // Preserve the correct rules for each field when a product is selected.
-    const key = Object.entries(this.form.controls.motor.controls)
-      .find(([, candidate]) => candidate === control)?.[0]
-      ?? Object.entries(this.form.controls.property.controls)
-        .find(([, candidate]) => candidate === control)?.[0];
-
-    if (key === 'insuredAmount') {
-      return [Validators.required, Validators.min(0.01)];
-    }
-    if (key === 'currencyCode') {
-      return [Validators.required, Validators.pattern(/^[A-Za-z]{3}$/)];
-    }
-    if (key === 'vehicleMake' || key === 'vehicleModel') {
-      return [];
-    }
-    return [Validators.required];
   }
 
   private validateSelectedCoverage(): string | null {
