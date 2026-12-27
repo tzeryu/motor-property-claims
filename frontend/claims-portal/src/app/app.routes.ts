@@ -15,6 +15,8 @@ import { MyClaimsComponent } from './features/claimant/pages/my-claims/my-claims
 
 import { ClaimSubmissionComponent } from './features/claimant/pages/claim-submission/claim-submission.component';
 
+import { FirstNoticeComponent } from './features/claimant/pages/first-notice/first-notice.component';
+
 import { ClaimDetailsComponent } from './features/claimant/pages/claim-details/claim-details.component';
 
 import { WorklistComponent } from './features/officer/pages/worklist/worklist.component';
@@ -74,6 +76,16 @@ export const routes: Routes = [
         component: ClaimSubmissionComponent,
         canActivate: [roleGuard],
         title: 'Submit Claim',
+        data: {
+          roles: ['Claimant']
+        }
+      },
+
+      {
+        path: 'claimant/incidents/new',
+        component: FirstNoticeComponent,
+        canActivate: [roleGuard],
+        title: 'Report an Incident',
         data: {
           roles: ['Claimant']
         }
