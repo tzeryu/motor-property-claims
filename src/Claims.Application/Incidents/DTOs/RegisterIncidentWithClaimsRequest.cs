@@ -25,7 +25,7 @@ public sealed class RegisterIncidentWithClaimsRequest : IValidatableObject
     public string? Description { get; init; }
 
     [Required, MinLength(1)]
-    public List<IncidentClaimRequest>? Claims { get; init; }
+    public List<IncidentClaimRequest?>? Claims { get; init; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
@@ -37,7 +37,15 @@ public sealed class RegisterIncidentWithClaimsRequest : IValidatableObject
             yield break;
         }
 
-        if (Claims.Select(c => c.ClaimType).Distinct().Count() != Claims.Count)
+        if (Claims.Any(claim => claim is null))
+        {
+            yield return new ValidationResult(
+                "Claim entries cannot be null.",
+                [nameof(Claims)]);
+            yield break;
+        }
+
+        if (Claims.Select(claim => claim!.ClaimType).Distinct().Count() != Claims.Count)
         {
             yield return new ValidationResult(
                 "The MVP accepts at most one Motor claim and one Property claim per incident.",
