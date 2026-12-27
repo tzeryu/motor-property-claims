@@ -60,6 +60,7 @@ A real-world incident can affect more than one insured asset or insurance produc
 - Capture shared incident information once, then provide separate policy and insured-asset details for each selected product.
 - Create one Incident and separate policy-specific Claim records in one persistence operation.
 - Retrieve the incident with its linked claim references.
+- Show linked claims from the claimant and Claims Officer claim-detail screens; authorised Claims Officers and Managers can retrieve the shared incident summary.
 - Link previously submitted claims owned by the same claimant when needed.
 - Enforce claimant ownership and prevent a claim from being linked to different incidents.
 - Keep policy checks, claim assessment, approval and settlement independent for each claim.
@@ -73,7 +74,7 @@ A real-world incident can affect more than one insured asset or insurance produc
 | GET | `/api/v1/incidents/{id}` | Retrieve an incident and its linked claims |
 | POST | `/api/v1/incidents/{id}/claims/{claimId}` | Link an existing claim to an incident |
 
-The claimant-facing Angular First Notice of Loss page is available from the claimant navigation. Canonical Customer/Policy registries, shared document storage and staff collaboration screens are follow-on work. See [Unified Incident Design](docs/UNIFIED_INCIDENT_DESIGN.md).
+The Angular claimant First Notice of Loss page and linked-claim detail panels are available. A dedicated staff incident dashboard, canonical Customer/Policy registries and shared document storage are follow-on work. See [Unified Incident Design](docs/UNIFIED_INCIDENT_DESIGN.md).
 
 ## Application Architecture
 
