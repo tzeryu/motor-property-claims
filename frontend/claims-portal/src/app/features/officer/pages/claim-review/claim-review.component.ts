@@ -21,7 +21,8 @@ import { ClaimsApiService } from '../../../../core/claims/services/claims-api.se
 
 import {
   ClaimDetails,
-  ClaimStatus
+  ClaimStatus,
+  IncidentResult
 } from '../../../../core/claims/models/claim.models';
 
 type ReviewAction =
@@ -48,6 +49,7 @@ export class ClaimReviewComponent implements OnInit {
   private readonly claimsApi = inject(ClaimsApiService);
 
   readonly claim = signal<ClaimDetails | null>(null);
+  readonly relatedIncident = signal<IncidentResult | null>(null);
 
   readonly isLoading = signal(true);
   readonly activeAction = signal<ReviewAction | null>(null);
@@ -108,6 +110,14 @@ export class ClaimReviewComponent implements OnInit {
       .subscribe({
         next: (result) => {
           this.claim.set(result);
+          this.relatedIncident.set(null);
+
+          if (result.incidentId) {
+            this.claimsApi.getIncidentById(result.incidentId).subscribe({
+              next: incident => this.relatedIncident.set(incident),
+              error: () => this.relatedIncident.set(null)
+            });
+          }
         },
         error: (error: unknown) => {
           this.errorMessage.set(
