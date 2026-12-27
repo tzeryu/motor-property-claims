@@ -216,4 +216,4 @@ The application and its core workflows have been tested locally.
 
 The development process included AI-assisted architecture discussions, implementation guidance, debugging and code review.
 
-Refer to [AI Working Journal](AI-WORKING-JOURNAL.md) for a record of significant AI interactions, recommendations, implementation decisions and reasoning.
+Refer to [AI Working Journal](AI_WORKING_JOURNAL.md) for a record of significant AI interactions, recommendations, implementation decisions and reasoning.
