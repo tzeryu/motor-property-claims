@@ -26,7 +26,7 @@ A web-based claims management system for handling motor and property insurance c
 
 - Respond to requests for additional information.
 - Submit one First Notice of Loss (FNOL) for an event affecting motor and property assets, with separate policy-specific claims created from the same incident details.
-- View an incident and its linked claims through the incident API (claimant UI integration is a follow-on task).
+- View an incident and its linked claims from the claim details page.
 
 ### Claims Officer
 - View and filter the claims worklist.<img width="1910" height="898" alt="Screenshot 2026-11-24 015209" src="https://github.com/user-attachments/assets/89352210-2a1a-4de8-80d2-439b513b4e7f" />
@@ -52,7 +52,7 @@ A web-based claims management system for handling motor and property insurance c
 - Track pending, successful and failed payments.<img width="1914" height="903" alt="Screenshot 2026-11-24 015348" src="https://github.com/user-attachments/assets/a2d8fa92-0ea3-4d26-ab74-2e02545d3828" />
 
 
-### Unified Incident Management (Backend Foundation)
+### Unified Incident Management
 
 A real-world incident can affect more than one insured asset or insurance product. The backend now supports registering one incident and linking separate Motor and Property claims to that incident.
 
@@ -96,7 +96,10 @@ MotorPropertyClaims
 ├── frontend/
 │   └── claims-portal/           # Angular application
 │
-├── AI-WORKING-JOURNAL.md
+├── docs/
+│   └── UNIFIED_INCIDENT_DESIGN.md
+│
+├── AI_WORKING_JOURNAL.md
 └── README.md
 ```
 
@@ -211,7 +214,7 @@ cd frontend/claims-portal
 npm run build
 ```
 
-The application and its core workflows have been tested locally.
+The existing claim lifecycle was tested locally before this extension. The new incident/FNOL migration, integration tests and Angular page still require local verification using the commands above.
 
 ## AI Working Journal
 
