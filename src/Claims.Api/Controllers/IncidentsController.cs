@@ -8,10 +8,11 @@ namespace Claims.Api.Controllers;
 
 [ApiController]
 [Route("api/v1/incidents")]
-[Authorize(Roles = RoleNames.Claimant)]
+[Authorize(Roles = RoleNames.Claimant + "," + RoleNames.ClaimsOfficer + "," + RoleNames.Manager)]
 public sealed class IncidentsController(IncidentHandler handler) : ControllerBase
 {
     [HttpPost]
+    [Authorize(Roles = RoleNames.Claimant)]
     [ProducesResponseType(typeof(IncidentResult), StatusCodes.Status201Created)]
     public async Task<ActionResult<IncidentResult>> Register(
         [FromBody] RegisterIncidentRequest request,
@@ -30,6 +31,7 @@ public sealed class IncidentsController(IncidentHandler handler) : ControllerBas
     }
 
     [HttpPost("first-notice")]
+    [Authorize(Roles = RoleNames.Claimant)]
     [ProducesResponseType(typeof(IncidentResult), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<IncidentResult>> RegisterFirstNotice(
@@ -54,12 +56,16 @@ public sealed class IncidentsController(IncidentHandler handler) : ControllerBas
     public async Task<ActionResult<IncidentResult>> GetById(Guid id, CancellationToken cancellationToken)
     {
         if (!TryGetCurrentUserId(out var userId)) return Unauthorized();
-        var result = await handler.GetAsync(id, userId, cancellationToken);
+        var result = User.IsInRole(RoleNames.Claimant)
+            ? await handler.GetAsync(id, userId, cancellationToken)
+            : await handler.GetForStaffAsync(id, cancellationToken);
+
         if (result is null) return NotFound();
         return Ok(result);
     }
 
     [HttpPost("{id:guid}/claims/{claimId:guid}")]
+    [Authorize(Roles = RoleNames.Claimant)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> LinkClaim(Guid id, Guid claimId, CancellationToken cancellationToken)
     {
