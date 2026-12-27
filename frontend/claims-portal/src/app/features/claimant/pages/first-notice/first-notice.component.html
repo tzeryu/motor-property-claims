@@ -1,0 +1,258 @@
+<section class="first-notice-page">
+  @if (result(); as incident) {
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <p class="section-label">FIRST NOTICE OF LOSS SUBMITTED</p>
+      <h1>Your incident has been registered</h1>
+      <p class="description">Your incident is now linked to the following separate policy claims.</p>
+
+      <div class="incident-reference">
+        <span>Incident Reference</span>
+        <strong>{{ incident.incidentNumber }}</strong>
+      </div>
+
+      <div class="claim-list">
+        @for (claim of incident.claims; track claim.id) {
+          <div class="claim-item">
+            <div>
+              <strong>{{ claim.claimType }} Claim</strong>
+              <span>{{ claim.policyNumber }}</span>
+            </div>
+            <div class="claim-reference">
+              <strong>{{ claim.claimNumber }}</strong>
+              <span>{{ claim.status }}</span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="success-actions">
+        <a routerLink="/claimant/claims" class="primary-button">View My Claims</a>
+        <a routerLink="/claimant/dashboard" class="secondary-button">Back to Dashboard</a>
+      </div>
+    </div>
+  } @else {
+    <div class="page-heading">
+      <div>
+        <p class="section-label">CLAIMANT PORTAL</p>
+        <h1>Report an Incident</h1>
+        <p class="description">
+          Tell us what happened once. You can include the Motor and Property policies affected by the same event.
+        </p>
+      </div>
+      <a routerLink="/claimant/claims" class="secondary-button">Back to My Claims</a>
+    </div>
+
+    @if (errorMessage()) {
+      <div class="error-banner" role="alert">
+        {{ errorMessage() }}
+        @for (message of apiValidationErrors(); track $index) {
+          <div>{{ message }}</div>
+        }
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="form-section">
+        <div class="section-heading">
+          <span class="section-number">01</span>
+          <div>
+            <h2>What was affected?</h2>
+            <p>Select every insurance product affected by this incident.</p>
+          </div>
+        </div>
+
+        <div class="product-options">
+          <label class="product-option">
+            <input type="checkbox" formControlName="includeMotor" (change)="onProductSelectionChange()" />
+            <span>
+              <strong>Motor Insurance</strong>
+              <small>Vehicle damage or loss</small>
+            </span>
+          </label>
+          <label class="product-option">
+            <input type="checkbox" formControlName="includeProperty" (change)="onProductSelectionChange()" />
+            <span>
+              <strong>Property Insurance</strong>
+              <small>Home or building damage</small>
+            </span>
+          </label>
+        </div>
+        <p class="helper-text">Each selected product will create its own claim and retain its own policy assessment.</p>
+      </div>
+
+      <div class="form-section">
+        <div class="section-heading">
+          <span class="section-number">02</span>
+          <div>
+            <h2>Claimant Information</h2>
+            <p>Your contact information is shared across the claims in this incident.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="claimantName">Full Name *</label>
+            <input id="claimantName" type="text" formControlName="claimantName" />
+            @if (form.controls.claimantName.touched && form.controls.claimantName.invalid) {
+              <small class="field-error">Enter your full name.</small>
+            }
+          </div>
+          <div class="form-group">
+            <label for="claimantEmail">Email Address *</label>
+            <input id="claimantEmail" type="email" formControlName="claimantEmail" />
+            @if (form.controls.claimantEmail.touched && form.controls.claimantEmail.invalid) {
+              <small class="field-error">Enter a valid email address.</small>
+            }
+          </div>
+          <div class="form-group">
+            <label for="claimantPhone">Phone Number *</label>
+            <input id="claimantPhone" type="tel" formControlName="claimantPhone" />
+            @if (form.controls.claimantPhone.touched && form.controls.claimantPhone.invalid) {
+              <small class="field-error">Enter your phone number.</small>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="section-heading">
+          <span class="section-number">03</span>
+          <div>
+            <h2>Shared Incident Information</h2>
+            <p>Enter the event details once. They will be associated with each selected claim.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="incidentDate">Incident Date *</label>
+            <input id="incidentDate" type="date" [max]="today" formControlName="incidentDate" />
+          </div>
+          <div class="form-group">
+            <label for="location">Incident Location *</label>
+            <input id="location" type="text" formControlName="location" placeholder="Where did it happen?" />
+          </div>
+          <div class="form-group full-width">
+            <label for="description">What happened? *</label>
+            <textarea id="description" rows="4" formControlName="description"
+              placeholder="Describe the incident and the circumstances..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      @if (motorSelected) {
+        <div class="form-section" formGroupName="motor">
+          <div class="section-heading">
+            <span class="section-number">04</span>
+            <div>
+              <h2>Motor Policy and Vehicle</h2>
+              <p>This information will be used for a separate Motor claim.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="motorPolicyNumber">Motor Policy Number *</label>
+              <input id="motorPolicyNumber" type="text" formControlName="policyNumber" />
+            </div>
+            <div class="form-group">
+              <label for="motorPolicyholder">Policyholder Name *</label>
+              <input id="motorPolicyholder" type="text" formControlName="policyholderName" />
+            </div>
+            <div class="form-group">
+              <label for="motorCoverageStart">Coverage Start Date *</label>
+              <input id="motorCoverageStart" type="date" formControlName="coverageStartDate" />
+            </div>
+            <div class="form-group">
+              <label for="motorCoverageEnd">Coverage End Date *</label>
+              <input id="motorCoverageEnd" type="date" formControlName="coverageEndDate" />
+            </div>
+            <div class="form-group">
+              <label for="motorInsuredAmount">Insured Amount *</label>
+              <input id="motorInsuredAmount" type="number" min="0.01" step="0.01" formControlName="insuredAmount" />
+            </div>
+            <div class="form-group">
+              <label for="motorCurrency">Currency Code *</label>
+              <input id="motorCurrency" type="text" maxlength="3" formControlName="currencyCode" />
+            </div>
+            <div class="form-group">
+              <label for="vehicleRegistration">Vehicle Registration Number *</label>
+              <input id="vehicleRegistration" type="text" formControlName="vehicleRegistrationNumber" />
+            </div>
+            <div class="form-group">
+              <label for="vehicleMake">Vehicle Make</label>
+              <input id="vehicleMake" type="text" formControlName="vehicleMake" />
+            </div>
+            <div class="form-group">
+              <label for="vehicleModel">Vehicle Model</label>
+              <input id="vehicleModel" type="text" formControlName="vehicleModel" />
+            </div>
+          </div>
+        </div>
+      }
+
+      @if (propertySelected) {
+        <div class="form-section" formGroupName="property">
+          <div class="section-heading">
+            <span class="section-number">05</span>
+            <div>
+              <h2>Property Policy and Asset</h2>
+              <p>This information will be used for a separate Property claim.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="propertyPolicyNumber">Property Policy Number *</label>
+              <input id="propertyPolicyNumber" type="text" formControlName="policyNumber" />
+            </div>
+            <div class="form-group">
+              <label for="propertyPolicyholder">Policyholder Name *</label>
+              <input id="propertyPolicyholder" type="text" formControlName="policyholderName" />
+            </div>
+            <div class="form-group">
+              <label for="propertyCoverageStart">Coverage Start Date *</label>
+              <input id="propertyCoverageStart" type="date" formControlName="coverageStartDate" />
+            </div>
+            <div class="form-group">
+              <label for="propertyCoverageEnd">Coverage End Date *</label>
+              <input id="propertyCoverageEnd" type="date" formControlName="coverageEndDate" />
+            </div>
+            <div class="form-group">
+              <label for="propertyInsuredAmount">Insured Amount *</label>
+              <input id="propertyInsuredAmount" type="number" min="0.01" step="0.01" formControlName="insuredAmount" />
+            </div>
+            <div class="form-group">
+              <label for="propertyCurrency">Currency Code *</label>
+              <input id="propertyCurrency" type="text" maxlength="3" formControlName="currencyCode" />
+            </div>
+            <div class="form-group full-width">
+              <label for="propertyAddress">Property Address *</label>
+              <input id="propertyAddress" type="text" formControlName="propertyAddress" />
+            </div>
+            <div class="form-group">
+              <label for="propertyType">Property Type *</label>
+              <input id="propertyType" type="text" formControlName="propertyType" />
+            </div>
+            <div class="form-group full-width">
+              <label for="damageDescription">Damage Description *</label>
+              <textarea id="damageDescription" rows="3" formControlName="damageDescription"></textarea>
+            </div>
+          </div>
+        </div>
+      }
+
+      <div class="form-actions">
+        <a routerLink="/claimant/claims" class="secondary-button">Cancel</a>
+        <button type="submit" class="primary-button" [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            Submitting Incident...
+          } @else {
+            Submit First Notice
+          }
+        </button>
+      </div>
+    </form>
+  }
+</section>
