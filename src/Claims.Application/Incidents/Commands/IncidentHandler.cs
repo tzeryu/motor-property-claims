@@ -80,6 +80,13 @@ public sealed class IncidentHandler(
         return incident is null ? null : Map(incident);
     }
 
+    public async Task<IncidentResult?> GetForStaffAsync(Guid id, CancellationToken cancellationToken)
+    {
+        if (id == Guid.Empty) return null;
+        var incident = await repository.GetByIdAsync(id, cancellationToken);
+        return incident is null ? null : Map(incident);
+    }
+
     public async Task LinkClaimAsync(Guid incidentId, Guid claimId, Guid reporterUserId, CancellationToken cancellationToken)
     {
         var incident = await repository.GetByIdForReporterAsync(incidentId, reporterUserId, cancellationToken)
