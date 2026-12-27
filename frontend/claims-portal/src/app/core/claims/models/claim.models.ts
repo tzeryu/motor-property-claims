@@ -182,3 +182,45 @@ export interface UpdatePaymentStatusRequest {
   paymentReference: string | null;
 }
 
+export interface FirstNoticeClaimInput {
+  claimType: ClaimType;
+  policyDetails: ClaimPolicyDetails;
+  motorDetails?: {
+    vehicleRegistrationNumber: string;
+    vehicleMake: string;
+    vehicleModel: string;
+  };
+  propertyDetails?: {
+    propertyAddress: string;
+    propertyType: string;
+    damageDescription: string;
+  };
+}
+
+export interface RegisterIncidentWithClaimsRequest {
+  claimantName: string;
+  claimantEmail: string;
+  claimantPhone: string;
+  incidentDate: string;
+  location: string;
+  description: string;
+  claims: FirstNoticeClaimInput[];
+}
+
+export interface RelatedClaimResult {
+  id: string;
+  claimNumber: string;
+  claimType: string;
+  status: string;
+  policyNumber: string;
+}
+
+export interface IncidentResult {
+  id: string;
+  incidentNumber: string;
+  incidentDate: string;
+  location: string;
+  description: string;
+  createdAtUtc: string;
+  claims: RelatedClaimResult[];
+}
