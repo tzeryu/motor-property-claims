@@ -108,6 +108,9 @@ namespace Claims.Infrastructure.Persistence.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
 
+                    b.Property<Guid?>("IncidentId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<DateTimeOffset?>("LastReviewedAtUtc")
                         .HasColumnType("datetimeoffset");
 
@@ -167,11 +170,53 @@ namespace Claims.Infrastructure.Persistence.Migrations
 
                     b.HasIndex("LastReviewedByUserId");
 
+                    b.HasIndex("IncidentId");
+
                     b.HasIndex("Status");
 
                     b.HasIndex("SubmittedByUserId");
 
                     b.ToTable("Claims", (string)null);
+                });
+
+            modelBuilder.Entity("Claims.Domain.Entities.Incident", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<DateOnly>("IncidentDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("IncidentNumber")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<Guid>("ReportedByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IncidentNumber")
+                        .IsUnique();
+
+                    b.HasIndex("ReportedByUserId");
+
+                    b.ToTable("Incidents", (string)null);
                 });
 
             modelBuilder.Entity("Claims.Domain.Entities.MotorClaimDetails", b =>
@@ -458,6 +503,11 @@ namespace Claims.Infrastructure.Persistence.Migrations
                         .HasForeignKey("SubmittedByUserId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("Claims.Domain.Entities.Incident", null)
+                        .WithMany("Claims")
+                        .HasForeignKey("IncidentId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.OwnsOne("Claims.Domain.ValueObjects.PolicyDetails", "PolicyDetails", b1 =>
                         {
                             b1.Property<Guid>("ClaimId")
@@ -504,6 +554,19 @@ namespace Claims.Infrastructure.Persistence.Migrations
 
                     b.Navigation("PolicyDetails")
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Claims.Domain.Entities.Incident", b =>
+                {
+                    b.HasOne("Claims.Infrastructure.Identity.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("ReportedByUserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Claims")
+                        .HasField("_claims")
+                        .UsePropertyAccessMode(PropertyAccessMode.Field);
                 });
 
             modelBuilder.Entity("Claims.Domain.Entities.MotorClaimDetails", b =>
@@ -584,6 +647,13 @@ namespace Claims.Infrastructure.Persistence.Migrations
                     b.Navigation("MotorDetails");
 
                     b.Navigation("PropertyDetails");
+                });
+
+            modelBuilder.Entity("Claims.Domain.Entities.Incident", b =>
+                {
+                    b.Navigation("Claims")
+                        .HasField("_claims")
+                        .UsePropertyAccessMode(PropertyAccessMode.Field);
                 });
 #pragma warning restore 612, 618
         }
