@@ -137,7 +137,6 @@ public sealed class Claim
 
     public DateTimeOffset? AssignedAtUtc { get; private set; }
 
-    // Factory method for motor claims
     public void LinkToIncident(Incident incident)
     {
         ArgumentNullException.ThrowIfNull(incident);
@@ -151,6 +150,7 @@ public sealed class Claim
         IncidentId = incident.Id;
     }
 
+    // Factory method for motor claims
     public static Claim SubmitMotor(
         string claimNumber,
         string claimantName,
