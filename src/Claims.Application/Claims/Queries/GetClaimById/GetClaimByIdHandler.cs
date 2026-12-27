@@ -132,6 +132,7 @@ SettlementDateUtc: claim.SettlementDateUtc,
 PaymentStatus: claim.PaymentStatus,
 PaymentReference: claim.PaymentReference,
 PaymentRecordedAtUtc: claim.PaymentRecordedAtUtc,
+            IncidentId: claim.IncidentId,
 
             CreatedAtUtc: claim.CreatedAtUtc,
             SubmittedAtUtc: claim.SubmittedAtUtc
