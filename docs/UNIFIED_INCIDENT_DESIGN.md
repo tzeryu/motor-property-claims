@@ -21,7 +21,7 @@ The preferred customer journey is a single First Notice of Loss (FNOL) submissio
 - A claimant can retrieve the incident and its related claim references.
 - The Angular claimant portal exposes a dedicated First Notice of Loss page at /claimant/incidents/new, while the existing single-claim submission page remains available.
 
-The API also supports registering an incident separately and linking claims that were already submitted. Link operations require the same authenticated claimant, matching incident date and location, and a claim that is not already linked to a different incident.
+The API also supports registering an incident separately and linking claims that were already submitted. Claims Officers and Managers can retrieve an incident summary from the review workflow, and both claimant and officer claim-detail screens display linked claim references. Link operations require the same authenticated claimant, matching incident date and location, and a claim that is not already linked to a different incident.
 
 ### API
 
@@ -34,7 +34,7 @@ The API also supports registering an incident separately and linking claims that
 
 The MVP uses the authenticated ASP.NET Identity user as the claimant identity. It does not yet have a canonical Customer aggregate or CustomerId independent of login identity. Policy details are still snapshots on claims; a central Policy registry and external policy-verification adapter are not implemented.
 
-Shared document upload/storage and staff collaboration views are also not yet implemented. The incident first notice is available in the Angular claimant portal, but there is not yet a staff-side incident workspace or consolidated incident dashboard. The current endpoint shares the incident data, not uploaded binaries. A future document service should store each file once and link it to an incident and relevant claims through controlled metadata relationships.
+Shared document upload/storage, shared factual timeline and a dedicated manager incident dashboard are not yet implemented. Related-claim visibility is available from the existing claimant and Claims Officer claim-detail screens. The endpoint exposes shared incident facts and related claim references only; claim-specific assessment notes remain separate. The current endpoint shares the incident data, not uploaded binaries. A future document service should store each file once and link it to an incident and relevant claims through controlled metadata relationships.
 
 ## Follow-on milestones
 
@@ -42,7 +42,7 @@ Shared document upload/storage and staff collaboration views are also not yet im
 2. Add a policy registry and policy verification adapter to validate each policy independently.
 3. Add shared document metadata and storage with IncidentDocument and ClaimDocument links. Store each binary once and authorise access per linked claim.
 4. Add an incident-level factual timeline; keep confidential claim assessment notes claim-scoped.
-5. Add staff-side related-claim visibility with assignment- and role-aware authorisation.
+5. Expand staff-side related-claim visibility with assignment-aware access and a dedicated incident workspace/dashboard.
 6. Add grounded AI incident summaries and cross-claim inconsistency suggestions. AI must not approve/reject claims or calculate settlements.
 
 ## AI integration direction
