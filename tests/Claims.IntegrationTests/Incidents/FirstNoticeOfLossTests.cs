@@ -142,8 +142,44 @@ public sealed class FirstNoticeOfLossTests
                     description = "Storm damage.",
                     claims = new[]
                     {
-                        new { claimType = "motor" },
-                        new { claimType = "motor" }
+                        new
+                        {
+                            claimType = "motor",
+                            policyDetails = new
+                            {
+                                policyNumber = "MOT-2026-201",
+                                policyholderName = "John Tan",
+                                coverageStartDate = "2026-01-01",
+                                coverageEndDate = "2026-12-31",
+                                insuredAmount = 50000m,
+                                currencyCode = "MYR"
+                            },
+                            motorDetails = new
+                            {
+                                vehicleRegistrationNumber = "ABC1234",
+                                vehicleMake = "Toyota",
+                                vehicleModel = "Vios"
+                            }
+                        },
+                        new
+                        {
+                            claimType = "motor",
+                            policyDetails = new
+                            {
+                                policyNumber = "MOT-2026-202",
+                                policyholderName = "John Tan",
+                                coverageStartDate = "2026-01-01",
+                                coverageEndDate = "2026-12-31",
+                                insuredAmount = 60000m,
+                                currencyCode = "MYR"
+                            },
+                            motorDetails = new
+                            {
+                                vehicleRegistrationNumber = "XYZ9876",
+                                vehicleMake = "Honda",
+                                vehicleModel = "City"
+                            }
+                        }
                     }
                 });
 
