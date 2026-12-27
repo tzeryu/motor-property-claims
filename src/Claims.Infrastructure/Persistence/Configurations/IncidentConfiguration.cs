@@ -16,7 +16,7 @@ public sealed class IncidentConfiguration : IEntityTypeConfiguration<Incident>
         builder.Property(i => i.Description).IsRequired().HasMaxLength(2000);
         builder.Property(i => i.CreatedAtUtc).HasColumnType("datetimeoffset").IsRequired();
         builder.HasOne<ApplicationUser>().WithMany().HasForeignKey(i => i.ReportedByUserId).OnDelete(DeleteBehavior.Restrict);
-        builder.HasMany(i => i.Claims).WithOne().HasForeignKey(c => c.IncidentId).OnDelete(DeleteBehavior.SetNull);
+        // The one-to-many relationship is configured from ClaimConfiguration.
         builder.Navigation(i => i.Claims).HasField("_claims").UsePropertyAccessMode(PropertyAccessMode.Field);
     }
 }
