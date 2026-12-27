@@ -519,6 +519,7 @@ The existing application stores policy information as a value-object snapshot on
 - Added claimant-authorised incident retrieval and the option to link previously submitted claims.
 - Added integration tests for the multi-policy FNOL flow, separate claim retrieval, duplicate product validation and cross-claimant access restrictions.
 - Added the scope and follow-on milestones to docs/UNIFIED_INCIDENT_DESIGN.md and README.md.
+- Added an Angular First Notice of Loss page, route, claimant navigation item, request/result interfaces and API service method. The existing single-claim form was retained.
 
 **Verification status: PENDING LOCAL EXECUTION**
 
