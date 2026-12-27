@@ -50,6 +50,26 @@ A web-based claims management system for handling motor and property insurance c
 - Track pending, successful and failed payments.<img width="1914" height="903" alt="Screenshot 2026-11-24 015348" src="https://github.com/user-attachments/assets/a2d8fa92-0ea3-4d26-ab74-2e02545d3828" />
 
 
+### Unified Incident Management (Backend Foundation)
+
+A real-world incident can affect more than one insured asset or insurance product. The backend now supports registering one incident and linking separate Motor and Property claims to that incident.
+
+- Register a shared incident record.
+- Link multiple existing claims owned by the same claimant.
+- Retrieve the incident with its linked claim references.
+- Enforce claimant ownership and prevent a claim from being linked to different incidents.
+- Keep policy checks, claim assessment, approval and settlement independent for each claim.
+
+**API endpoints**
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/v1/incidents` | Register an incident |
+| GET | `/api/v1/incidents/{id}` | Retrieve an incident and its linked claims |
+| POST | `/api/v1/incidents/{id}/claims/{claimId}` | Link an existing claim to an incident |
+
+This is currently a backend foundation; a claimant-facing Angular workflow, canonical Customer/Policy registries, shared document storage and staff collaboration screens are follow-on work. See [Unified Incident Design](docs/UNIFIED_INCIDENT_DESIGN.md).
+
 ## Application Architecture
 
 The backend follows a layered architecture to separate responsibilities.
