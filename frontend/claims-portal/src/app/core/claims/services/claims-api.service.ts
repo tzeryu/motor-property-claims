@@ -17,7 +17,9 @@ import {
   RejectClaimRequest,
   OfficerApprovalResult,
   ManagementOverview,
-  UpdatePaymentStatusRequest
+  UpdatePaymentStatusRequest,
+  RegisterIncidentWithClaimsRequest,
+  IncidentResult
 } from '../models/claim.models';
 
 @Injectable({
@@ -56,6 +58,15 @@ export class ClaimsApiService {
 
     return this.http.post<SubmitClaimResult>(
       this.apiUrl,
+      request
+    );
+  }
+
+  submitFirstNotice(
+    request: RegisterIncidentWithClaimsRequest
+  ): Observable<IncidentResult> {
+    return this.http.post<IncidentResult>(
+      `${environment.apiBaseUrl}/incidents/first-notice`,
       request
     );
   }
