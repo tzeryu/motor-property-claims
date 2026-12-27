@@ -495,32 +495,34 @@ The application was also tested through the relevant user workflows using the di
 
 **My request:**
 
-Extend the claims platform to address the case where one real-world event affects multiple insured assets, such as a storm damaging both a customer's home and motor vehicle. The customer should be able to relate separate product claims to one shared incident.
+Extend the claims platform to address the case where one real-world event affects multiple insured assets, such as a storm damaging both a customer's home and motor vehicle. The customer should be able to report the event once while still creating separate policy-specific claims.
 
 **AI recommendation:**
 
-Introduce an Incident record as a shared event context. Do not merge Motor and Property claims into one claim because each policy has independent coverage, assessment, approval authority and settlement rules. Keep customer ownership and claim-level access controls explicit.
+Introduce an Incident record as a shared event context. Do not merge Motor and Property claims into one claim because each policy has independent coverage, assessment, approval authority and settlement rules. Support a single First Notice of Loss (FNOL) submission with one common incident description and separate insured-asset/policy details.
 
 **My decision:**
 
-Accepted the Incident foundation and implemented it within the existing layered .NET architecture. Existing claim submission and claim lifecycle behaviour were retained. A claimant can register an incident, link their own previously submitted claims and retrieve the incident with its related claim references.
+Accepted the Incident foundation and implemented it within the existing layered .NET architecture. The new FNOL endpoint accepts shared incident details and one or two product-specific claim entries (one Motor and one Property). It creates an Incident and separate Claim records in one persistence operation. The existing single-claim submission API remains available.
 
 **Reasoning:**
 
-The existing application stores policy information as a value-object snapshot on each Claim and uses Identity users for claimant accounts. It does not yet contain a canonical Customer aggregate, reusable Policy aggregate or document storage service. The first increment therefore focuses on connecting claims to a shared incident without introducing unsupported customer matching or pretending the wider shared-document workflow already exists.
+The existing application stores policy information as a value-object snapshot on each Claim and uses Identity users for claimant accounts. It does not yet contain a canonical Customer aggregate, reusable Policy aggregate or document storage service. The first increment therefore uses the authenticated claimant identity and preserves each policy-specific claim, without introducing unsupported customer matching or pretending shared document storage already exists.
 
 **Implementation:**
 
 - Added the Incident domain entity and optional Claim.IncidentId relationship.
 - Added EF Core configuration, database migration and model snapshot updates.
 - Added incident request/result DTOs, application handler and repository.
-- Added claimant-authorised incident registration, retrieval and claim-linking endpoints.
-- Added integration tests for linking Motor and Property claims to one incident and preventing cross-claimant access.
-- Added the scope and follow-on milestones to docs/UNIFIED_INCIDENT_DESIGN.md.
+- Added a single-intake POST /api/v1/incidents/first-notice endpoint that creates separate Motor/Property claims under one incident.
+- Persisted the incident and linked claims in one SaveChanges operation.
+- Added claimant-authorised incident retrieval and the option to link previously submitted claims.
+- Added integration tests for the multi-policy FNOL flow, separate claim retrieval, duplicate product validation and cross-claimant access restrictions.
+- Added the scope and follow-on milestones to docs/UNIFIED_INCIDENT_DESIGN.md and README.md.
 
 **Verification status: PENDING LOCAL EXECUTION**
 
-The changes were committed through the GitHub integration. The repository could be inspected and updated, but a local .NET build and integration-test run could not be performed in this session. Run `dotnet build` and `dotnet test` locally before treating the feature as verified. Check the new migration against the generated EF model as part of that verification.
+The changes were committed through the GitHub integration. The repository could be inspected and updated, but a local .NET build and integration-test run could not be performed in this session. Run dotnet build and dotnet test locally before treating the feature as verified. Check the new migration against the generated EF model as part of that verification.
 
 ## Reflection
 
